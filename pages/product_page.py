@@ -1,5 +1,8 @@
 from .base_page import BasePage
 from .locators import ProductPageLocators
+from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 class ProductPage(BasePage):
     def add_to_basket(self):
@@ -17,3 +20,8 @@ class ProductPage(BasePage):
         basket_price = self.browser.find_element(*ProductPageLocators.BASKET_PRICE).text
 
         assert product_price == basket_price, "Product price is not equal to basket price"
+
+    def should_not_be_success_message(self, timeout=4):
+        assert self.is_not_element_present(*ProductPageLocators.SUCCESS_MESSAGE, timeout=timeout), \
+            "Should not be success message, but there is"
+
