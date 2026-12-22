@@ -1,8 +1,5 @@
 from .base_page import BasePage
 from .locators import ProductPageLocators
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 class ProductPage(BasePage):
     def add_to_basket(self):
@@ -23,5 +20,11 @@ class ProductPage(BasePage):
 
     def should_not_be_success_message(self, timeout=4):
         assert self.is_not_element_present(*ProductPageLocators.SUCCESS_MESSAGE, timeout=timeout), \
-            "Should not be success message, but there is"
+            "Should be no success message, but there is"
+
+
+    def should_disappear_success_message(self, timeout=4):
+        assert self.is_disappeared(*ProductPageLocators.SUCCESS_MESSAGE, timeout=timeout), \
+            "Success message did not disappear"
+
 
